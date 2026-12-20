@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thuyavan-portfoli.netlify.app/sitemap.xml

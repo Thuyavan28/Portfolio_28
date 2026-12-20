@@ -1,0 +1,69 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  background: #030309;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+.point {
+  width: 11px;
+  height: 11px;
+  background: white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px white,
+    0 0 25px #b2ceff;
+  transform: translateY(-55vh);
+}
+.aura {
+  position: absolute;
+  width: 36vmin;
+  height: 36vmin;
+  border-radius: 50%;
+  background: #121521;
+  filter: blur(11vmin);
+  opacity: 0;
+  z-index: -1;
+}
+.type,
+.type canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.subtitle {
+  position: absolute;
+  top: calc(50% + var(--title-width, 80vw) * 0.092);
+  left: calc(50% - var(--title-width, 80vw) / 2);
+  font: 400 clamp(0.82rem, 1.65vw, 2rem) Inter;
+  opacity: 0;
+  z-index: 1;
+}
+.intro button {
+  position: absolute;
+  right: 4vw;
+  bottom: 5vh;
+  font: 450 0.8rem Mono;
+  color: #a7afbd;
+  min-height: 44px;
+}
+.intro button:hover {
+  color: white;
+}
+.flat-title {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 800px;
+  font: 900 min(13vw, 25vh) Inter;
+  letter-spacing: -0.06em;
+  text-shadow:
+    0 3px #90a1b7,
+    0 6px #4a5363;
+}
+

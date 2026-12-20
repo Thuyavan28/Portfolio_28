@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 92">
+<defs><pattern id="cell" width="8" height="7" patternUnits="userSpaceOnUse"><rect width="8" height="7" fill="#244974"/><path d="M0 7V0H8" stroke="#83bfe9" fill="none" stroke-width=".9"/></pattern></defs>
+<path d="M22 50H160" stroke="#bfcdda" stroke-width="3"/>
+<path stroke="#b0d6ea" stroke-width="1" fill="url(#cell)" d="M2 33H66V63H2ZM120 33H184V63H120Z"/>
+<path fill="#51738a" d="M73 30L97 23L112 34V62L89 68L73 58Z"/>
+<path fill="#e6f3fe" d="M97 24L112 34V62L98 55Z"/>
+<path fill="#94b4cc" d="M73 30L97 24L112 34L89 40Z"/>
+<path d="M93 66V86M85 75L102 75M91 30L86 17" stroke="#e1eef9" stroke-width="2"/>
+<path fill="#deedf9" d="M66 26L102 9Q101 32 66 26Z"/>
+<path stroke="#afbac6" d="M69 26L78 5L100 11" stroke-width="1.4" fill="none"/>
+</svg>

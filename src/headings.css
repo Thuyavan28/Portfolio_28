@@ -1,0 +1,234 @@
+/* The lines keep their final space while their contents move. Only headings
+   that have left the viewport completely are armed for another entrance. */
+.reveal-word,
+.signature {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+}
+.event-prints {
+  display: inline-flex;
+  margin-inline-start: 0.12em;
+  vertical-align: 0.018em;
+}
+.event-prints img {
+  width: 1.05em;
+  height: 0.7em;
+  object-fit: cover;
+  border: max(1px, 0.026em) solid #ebf5ff;
+  box-shadow: 0 0.035em 0.1em #04132370;
+  transform: rotate(var(--tilt));
+  --tilt: -9deg;
+}
+.event-prints img:nth-child(2) {
+  margin-inline: -0.23em;
+  z-index: 1;
+  --tilt: 3deg;
+}
+.event-prints img:last-child {
+  --tilt: 11deg;
+}
+#contact .signature {
+  color: transparent;
+  text-shadow: none;
+  width: 1.64em;
+}
+.signature svg {
+  position: absolute;
+  left: 0.02em;
+  top: 0.036em;
+  width: 100%;
+  height: 0.99em;
+  color: var(--cu);
+  overflow: visible;
+}
+@media (max-width: 389px) {
+  #achievements .hall-head h2 {
+    font-size: 14.4vw;
+  }
+  .event-prints img {
+    width: 0.94em;
+    height: 0.66em;
+  }
+}
+@media (forced-colors: active) {
+  #contact .signature {
+    color: CanvasText;
+  }
+  .signature svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .queued {
+    opacity: 0.12;
+  }
+  .entered .mask > span,
+  .entered .reveal-word {
+    animation: type-arrive 840ms cubic-bezier(0.19, 0.76, 0.24, 1) var(--cue, 0ms) backwards;
+  }
+  @keyframes type-arrive {
+    from {
+      opacity: 0.08;
+      transform: translate3d(var(--from-x, 0), var(--from-y, 0), 0);
+    }
+  }
+
+  /* Alternating lines, with the byline leading. */
+  #about .mask:first-child {
+    --from-x: -16vw;
+  }
+  #about .mask:nth-child(2) {
+    --from-x: 17vw;
+    --cue: 100ms;
+  }
+  #about .mask:last-child {
+    --from-x: -12vw;
+    --cue: 200ms;
+  }
+
+  /* A moving edge fills in the lettering over the skyline and the star field.
+     The only copy exposed to assistive technology is the original text. */
+  .experience-head h2 > .reveal-word {
+    --from-x: -11vw;
+  }
+  .experience-head .outline-type {
+    --from-x: 15vw;
+    --cue: 80ms;
+  }
+  .section-head h2 > .reveal-word:first-child {
+    --from-y: -0.76em;
+  }
+  .section-head .outline-type {
+    --from-y: 0.76em;
+    --cue: 75ms;
+  }
+  @supports (content: attr(data-print) / '') {
+    .entered .outline-type::before,
+    .entered .photo-type::before {
+      content: attr(data-print) / '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      text-shadow: none;
+      opacity: 0;
+    }
+  }
+  @supports (-webkit-text-stroke: 1px currentColor) and (content: attr(data-print) / '') {
+    .entered .outline-type::before {
+      -webkit-text-stroke: max(1px, 0.009em) currentColor;
+      -webkit-text-fill-color: transparent;
+      animation: trace-fade 980ms linear backwards;
+    }
+    .entered .outline-type > span {
+      display: block;
+      animation: fill-type 630ms 245ms cubic-bezier(0.5, 0, 0.22, 1) backwards;
+    }
+    @keyframes trace-fade {
+      0%,
+      78% {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+    @keyframes fill-type {
+      from {
+        clip-path: inset(-25% 118% -30% -18%);
+      }
+      to {
+        clip-path: inset(-25% -18% -30% -18%);
+      }
+    }
+  }
+
+  /* The glacier and mountain appear inside the type, then clear to solid ink. */
+  .gallery-head .photo-type {
+    --from-y: -0.7em;
+    --print: url('/scenery/projects-sm.webp') 50% 42%;
+  }
+  .gallery-head em .reveal-word {
+    --from-y: 0.76em;
+    --cue: 100ms;
+  }
+  #education h2 > .reveal-word {
+    --from-y: 0.85em;
+  }
+  #education .photo-type {
+    --from-x: 12vw;
+    --cue: 85ms;
+    --print: url('/summit-sm.webp') 52% 73%;
+  }
+  @supports (background-clip: text) and (content: attr(data-print) / '') {
+    .entered .photo-type::before {
+      z-index: 1;
+      background: var(--print) / cover no-repeat;
+      background-clip: text;
+      color: transparent;
+      animation: clear-print 1.12s cubic-bezier(0.56, 0.02, 0.29, 1) backwards;
+    }
+    @keyframes clear-print {
+      0%,
+      36% {
+        opacity: 0.62;
+        clip-path: polygon(-40% 0, 100% 0, 100% 100%, -65% 100%);
+      }
+      to {
+        opacity: 0.5;
+        clip-path: polygon(126% 0, 100% 0, 100% 100%, 101% 100%);
+      }
+    }
+  }
+
+  .flutter-head .reveal-word {
+    --from-y: 0.95em;
+  }
+  .flutter-head h3 > .reveal-word:nth-child(2) {
+    --cue: 80ms;
+  }
+  .flutter-head em {
+    --cue: 160ms;
+  }
+  .hall-head .mask:first-child {
+    --from-x: -9vw;
+  }
+  .hall-head .mask:last-child {
+    --from-x: 13vw;
+    --cue: 110ms;
+  }
+  .entered .event-prints img {
+    animation: fan-prints 680ms 160ms var(--ease) backwards;
+  }
+  .entered .event-prints img:nth-child(2) {
+    animation-delay: 235ms;
+  }
+  .entered .event-prints img:last-child {
+    animation-delay: 310ms;
+  }
+  @keyframes fan-prints {
+    from {
+      transform: translate(-52%, 32%) rotate(-20deg) scale(0.64);
+      opacity: 0;
+    }
+  }
+
+  #contact .mask:first-child {
+    --from-y: -0.75em;
+  }
+  #contact .mask:last-child {
+    --from-x: -10vw;
+    --cue: 95ms;
+  }
+  .entered .signature path {
+    stroke-dasharray: 1;
+    animation: draw-ink 735ms 270ms cubic-bezier(0.35, 0.08, 0.48, 0.95) backwards;
+  }
+  .entered .signature path:nth-child(2) {
+    animation: draw-ink 65ms 1s linear backwards;
+  }
+  .entered .signature path:last-child {
+    animation: draw-ink 340ms 1070ms var(--ease) backwards;
+  }
+}

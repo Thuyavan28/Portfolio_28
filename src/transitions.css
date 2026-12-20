@@ -1,0 +1,159 @@
+/* Text always settles into its final position, independent of the speed of the wheel. */
+.mask {
+  overflow: visible;
+}
+.role p > span,
+.role p > em {
+  display: inline-block;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+@keyframes show-photo {
+  from {
+    opacity: 0;
+    translate: 0 9%;
+    rotate: 5deg;
+    scale: 0.96;
+  }
+}
+.identity .entered,
+.credit .entered,
+.entered[data-award],
+[data-award] strong.entered,
+.numbers.entered strong,
+.mail.entered {
+  animation: settle 0.52s var(--ease) backwards;
+}
+.numbers a:nth-child(2) strong,
+.identity p:nth-child(2).entered {
+  animation-delay: 0.065s;
+}
+.numbers a:nth-child(3) strong {
+  animation-delay: 0.13s;
+}
+.numbers a:nth-child(4) strong {
+  animation-delay: 0.195s;
+}
+.documents article.entered {
+  animation: show-photo 0.72s var(--ease) backwards;
+}
+.documents article.entered:nth-child(2) {
+  animation-delay: 0.075s;
+}
+
+
+/* Let the browser sample parallax and the progress bar with native scrolling. */
+@supports (animation-timeline: view()) {
+  .meter {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  #hero {
+    view-timeline-name: --summit;
+  }
+  body:not(.still) .summit-title {
+    animation: descend linear both;
+    animation-timeline: --summit;
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes descend {
+    to {
+      translate: 0 96%;
+    }
+  }
+  body:not(.still) .lower,
+  body:not(.still) .baseline {
+    animation: leave linear both;
+    animation-timeline: --summit;
+    animation-range: exit 6% exit 51%;
+  }
+  @keyframes leave {
+    to {
+      opacity: 0;
+      translate: 0 -19px;
+    }
+  }
+  .job {
+    view-timeline-name: --role;
+  }
+  body:not(.still) .job .phone,
+  body:not(.still) .lock img,
+  body:not(.still) .timepiece {
+    animation: lift-phone linear both;
+    animation-timeline: --role;
+    animation-range: cover;
+  }
+  body:not(.still) .job .phone:nth-child(2) {
+    animation-direction: reverse;
+  }
+  body:not(.still) .lock img {
+    animation-name: lock-closeup;
+  }
+  body:not(.still) .timepiece {
+    animation-name: set-dial;
+  }
+  @keyframes lift-phone {
+    from {
+      translate: 0 13%;
+      rotate: y -13deg;
+    }
+    to {
+      translate: 0 -12%;
+      rotate: y 10deg;
+    }
+  }
+  @keyframes lock-closeup {
+    from {
+      transform: scale(1.18);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes set-dial {
+    from {
+      transform: rotate(-54deg) scale(0.82);
+    }
+    to {
+      transform: rotate(0) scale(1);
+    }
+  }
+}
+.intro-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #bce7ff;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@media (max-width: 1270px) {
+  .mast {
+    gap: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  .mast {
+    gap: 3vw;
+  }
+}
+@media (max-width: 370px) {
+  .mast {
+    gap: 8px;
+  }
+  .talk {
+    font-size: 0.78rem;
+  }
+}

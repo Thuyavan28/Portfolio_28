@@ -1,0 +1,255 @@
+/* The two sides of each cut fade to the same tone. Only the narrow
+   edges are composited, leaving the text, controls and moving scenery intact. */
+main {
+  --night-shore: #04172a;
+  --dusk: #527996;
+  --deep-water: #05101a;
+  --gallery-paper: #ebf6fd;
+  --ice-edge: #9fcadd;
+  --horizon: #345470;
+  --soft-edge: clamp(58px, 6.6vw, 116px);
+  --fade-stops:
+    #000 2px, rgba(0, 0, 0, 0.91) 14%, rgba(0, 0, 0, 0.5) 49%, rgba(0, 0, 0, 0.08) 86%, transparent;
+}
+.backdrop::before,
+.backdrop::after,
+.opening .baseline::before,
+.job2::after,
+#projects .web-controls::after,
+.project-strip::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+  z-index: 2;
+  mask-image: linear-gradient(to bottom, var(--fade-stops));
+}
+.backdrop::before,
+.project-strip::before {
+  top: 0;
+  height: var(--in-depth, var(--soft-edge));
+  background-color: var(--enter);
+}
+.backdrop::after,
+.opening .baseline::before,
+.job2::after,
+#projects .web-controls::after {
+  bottom: 0;
+  height: var(--out-depth, var(--soft-edge));
+  background-color: var(--exit);
+  mask-image: linear-gradient(to top, var(--fade-stops));
+}
+
+.opening .baseline::before {
+  --exit: var(--night-shore);
+  --out-depth: min(36px, 70%);
+  inset-inline: calc(-1 * var(--edge));
+  z-index: -1;
+}
+.view-about {
+  --enter: var(--night-shore);
+  --exit: var(--dusk);
+  --in-depth: min(1.15 * var(--soft-edge), var(--space));
+}
+#about .ghost {
+  top: calc(var(--soft-edge) * 0.48);
+}
+.view-city {
+  --enter: var(--dusk);
+  --exit: #071a2b;
+  --out-depth: clamp(18px, 2.2vw, 40px);
+}
+.reel {
+  border-top-color: transparent;
+}
+.job2::after {
+  --exit: #061525;
+  --out-depth: clamp(16px, 2.65vw, 50px);
+}
+.view-projects {
+  --enter: #061525;
+  --exit: var(--gallery-paper);
+  --out-depth: clamp(32px, 4.7vw, 94px);
+}
+#projects .web-controls {
+  position: relative;
+  padding-bottom: clamp(58px, 5.5vw, 108px);
+}
+#projects .web-controls::after {
+  --exit: var(--ice-edge);
+  --out-depth: clamp(44px, 4.6vw, 88px);
+  /* Cover fractional row heights at non-integer viewport scales. */
+  bottom: -1px;
+  inset-inline: calc(-1 * var(--edge));
+}
+.view-mobile {
+  --enter: var(--ice-edge);
+  --exit: var(--deep-water);
+  --in-depth: clamp(54px, 5vw, 96px);
+  --out-depth: min(4svh, 64px);
+}
+#projects.mobile-mode .view-mobile {
+  --enter: var(--gallery-paper);
+  --in-depth: 2rem;
+}
+.view-awards {
+  --enter: var(--deep-water);
+  --exit: #050d19;
+}
+.view-skills {
+  --enter: #050d19;
+  --exit: var(--horizon);
+}
+.view-education {
+  --enter: var(--horizon);
+  --exit: #102c43;
+}
+.view-contact {
+  --enter: #102c43;
+  --exit: #03111e;
+  --out-depth: clamp(36px, 5vw, 82px);
+}
+
+/* A rotating text path leaves the arrow upright and the full circle clickable. */
+.project-strip {
+  --ring: clamp(106px, 8.4vw, 134px);
+  scroll-margin-top: calc(50svh - var(--ring) / 2 - 3.15vw);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  margin-inline: calc(-1 * var(--edge));
+  overflow: clip;
+  padding-block: clamp(38px, 3.15vw, 70px);
+  background: var(--deep-water);
+  color: #e0ebf4;
+}
+.project-strip::before {
+  display: none;
+}
+#projects:has(#flutter[hidden]) {
+  padding-bottom: 0;
+}
+#flutter[hidden] + .project-strip {
+  padding-top: calc(var(--soft-edge) + 1.2rem);
+}
+#flutter[hidden] + .project-strip::before {
+  display: block;
+  --enter: var(--ice-edge);
+}
+.topic-track,
+.topic-track > div,
+.topic-track span {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  flex-shrink: 0;
+}
+.topic-track {
+  position: absolute;
+  inset-inline-start: 0;
+  pointer-events: none;
+  color: #192a36;
+  font:
+    430 clamp(3.2rem, 4.65vw, 7.1rem)/1.2 Manrope,
+    sans-serif;
+  letter-spacing: -0.052em;
+  white-space: nowrap;
+  animation: carry-topics 42s linear infinite;
+}
+.topic-track span::after {
+  content: '';
+  width: 0.21em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-inline: 0.48em;
+  background: currentColor;
+}
+.project-compass {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ring);
+  height: var(--ring);
+  border: 1px solid #355066;
+  border-radius: 50%;
+  background: #030a11;
+  color: #e2eaf2;
+  transition:
+    border-color 0.25s,
+    color 0.25s;
+}
+.orbit-text {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font:
+    540 13px/1 Inter,
+    sans-serif;
+  animation: project-turn 22s linear infinite;
+}
+.project-compass span {
+  display: grid;
+  place-items: center;
+  width: 41%;
+  aspect-ratio: 1;
+  border: 1px solid #164d68;
+  border-radius: 50%;
+  background: #081e2c;
+  color: #39ccff;
+  transition:
+    background-color 0.32s,
+    color 0.32s,
+    transform 0.4s var(--ease);
+}
+.project-compass .icon {
+  width: 56%;
+  height: 56%;
+  stroke-width: 2.05;
+}
+.project-compass:is(:focus-visible, :hover) {
+  color: white;
+  border-color: #74d4ff;
+}
+.project-compass:is(:focus-visible, :hover) span {
+  background: #8ce3ff;
+  color: #021728;
+  transform: scale(1.08);
+}
+.project-compass:focus-visible {
+  outline-color: #89dfff;
+  outline-offset: 5px;
+}
+.project-compass:is(:focus-visible, :hover) .orbit-text,
+.project-strip:not(.active) :is(.topic-track, .orbit-text),
+.light-scroll .project-strip :is(.topic-track, .orbit-text) {
+  animation-play-state: paused;
+}
+@keyframes carry-topics {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes project-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .view-projects {
+    --out-depth: 2.15rem;
+  }
+  .view-city {
+    --in-depth: 3.2rem;
+  }
+  .view-mobile {
+    --out-depth: 2.25rem;
+  }
+  .topic-track {
+    font-size: clamp(2.65rem, 9vw, 4.6rem);
+  }
+  .project-strip {
+    padding-block: 2rem;
+  }
+}

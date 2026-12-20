@@ -1,0 +1,648 @@
+/* The unchanged summit and title share a camera. Separate air layers move across the frame. */
+.weather {
+  transform-origin: 59% 38%;
+  --peak: 59.28%;
+}
+.cirrus,
+.valley,
+.plume {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.haze {
+  position: absolute;
+  display: block;
+  background: url('/scenery/mist.webp') center/100% 100% no-repeat;
+  pointer-events: none;
+  animation: drift 32s ease-in-out infinite alternate;
+}
+.cirrus .haze {
+  width: 74%;
+  height: 24%;
+  left: -33%;
+  top: 9%;
+  opacity: 0.55;
+  rotate: -12deg;
+}
+.cirrus .haze + .haze {
+  left: 55%;
+  top: 20%;
+  animation-delay: -16s;
+  animation-duration: 41s;
+  opacity: 0.38;
+  rotate: -9deg;
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-10%, 0, 0);
+  }
+  to {
+    transform: translate3d(22%, -12%, 0);
+  }
+}
+.valley .haze {
+  width: 69%;
+  height: 25%;
+  left: -14%;
+  top: 46%;
+  opacity: 0.66;
+  rotate: 8deg;
+  animation-delay: -6s;
+}
+.valley .haze:nth-child(2) {
+  left: 49%;
+  top: 57%;
+  height: 33%;
+  width: 60%;
+  animation-duration: 25s;
+  animation-delay: -12s;
+  opacity: 0.56;
+  rotate: -13deg;
+}
+.valley .haze:last-child {
+  width: 54%;
+  left: 30%;
+  height: 19%;
+  top: 78%;
+  opacity: 0.63;
+  animation-duration: 19s;
+  rotate: -4deg;
+}
+.plume .haze {
+  left: calc(var(--peak) - 3%);
+  top: 32.6%;
+  width: 26%;
+  height: 9.5%;
+  transform-origin: 8% 55%;
+  animation: blow 8.6s ease-out infinite;
+}
+.plume .haze:nth-child(2) {
+  animation-delay: -3.2s;
+  animation-duration: 10.2s;
+}
+.plume .haze:nth-child(3) {
+  animation-delay: -6.3s;
+  animation-duration: 9.3s;
+}
+@keyframes blow {
+  0% {
+    opacity: 0;
+    transform: translate(-3%, 0) scale(0.13, 0.36);
+  }
+  20% {
+    opacity: 0.72;
+  }
+  64% {
+    opacity: 0.37;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(42%, -30%) scale(1.28, 1.1);
+  }
+}
+.flock {
+  overflow: visible;
+  animation: soar 29s ease-in-out infinite alternate;
+}
+.flock .glider {
+  animation: bank calc(var(--cycle) * 2.3) ease-in-out var(--lag) infinite alternate;
+}
+.flock .port,
+.flock .starboard {
+  transform-origin: 0 0;
+  animation: flap var(--cycle) ease-in-out var(--lag) infinite;
+}
+.flock .port {
+  --down: -44deg;
+  --up: 22deg;
+}
+.flock .starboard {
+  --down: 44deg;
+  --up: -22deg;
+}
+@keyframes flap {
+  0%,
+  46%,
+  93%,
+  100% {
+    transform: rotate(0);
+  }
+  54%,
+  72% {
+    transform: rotate(var(--up));
+  }
+  62%,
+  81% {
+    transform: rotate(var(--down));
+  }
+}
+@keyframes soar {
+  0% {
+    translate: -4vw 1.7vh;
+  }
+  45% {
+    translate: 3vw -2.8vh;
+  }
+  100% {
+    translate: 14vw 0;
+  }
+}
+@keyframes bank {
+  0% {
+    translate: 0 -4px;
+    rotate: -6deg;
+  }
+  50% {
+    translate: 6px 5px;
+    rotate: 3deg;
+  }
+  100% {
+    translate: 22px -13px;
+    rotate: 11deg;
+  }
+}
+.spindrift {
+  top: 24%;
+  left: -12%;
+  right: 5%;
+}
+.spindrift i,
+.plate > i:not(.rays, .refraction) {
+  display: block;
+  position: absolute;
+  background: #f7fdff;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #d3efff;
+  opacity: 0;
+  animation: snow var(--pace) linear var(--lag) infinite;
+}
+.spindrift i:nth-child(3n) {
+  width: 4px;
+  height: 4px;
+  filter: blur(1px);
+}
+.spindrift i:nth-child(7n) {
+  width: 7px;
+  height: 7px;
+  filter: blur(3px);
+  animation-duration: 6.5s;
+}
+@keyframes snow {
+  0% {
+    transform: translate(-8vw, -7vh);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.74;
+  }
+  47% {
+    transform: translate(6vw, 1vh);
+    opacity: 0.44;
+  }
+  74% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate(24vw, 13vh);
+    opacity: 0;
+  }
+}
+@media (max-aspect-ratio: 5/4) {
+  .weather {
+    --peak: 61.17%;
+  }
+}
+@media (max-width: 740px) {
+  .weather {
+    --peak: 65.65%;
+  }
+  .plume {
+    opacity: 0.57;
+  }
+  .plume .haze {
+    width: 42%;
+  }
+  .valley .haze {
+    width: 95%;
+  }
+  .spindrift i:nth-child(even) {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .weather {
+    --peak: 68.91%;
+  }
+}
+
+/* Keep the scenery pinned within its own chapter. No scroll interception. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+}
+.viewport {
+  position: sticky;
+  height: min(100%, 100svh);
+  top: 0;
+  overflow: clip;
+  isolation: isolate;
+}
+.plate,
+.plate picture,
+.plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.plate {
+  position: relative;
+}
+.plate img {
+  object-fit: cover;
+}
+.viewport:not(.active) *,
+#skills:not(.running) .viewport * {
+  animation-play-state: paused !important;
+}
+.view-about {
+  background: #cae8ff;
+}
+.view-about .plate img {
+  opacity: 0.34;
+
+  object-position: center 60%;
+}
+.view-about .plate {
+  background: #cce8fd;
+}
+.view-about .haze {
+  width: 92%;
+  height: 58%;
+  top: 39%;
+  left: -14%;
+  opacity: 0.85;
+}
+.view-about .haze:last-child {
+  width: 74%;
+  height: 44%;
+  top: 62%;
+  left: 32%;
+  animation-delay: -23s;
+}
+#about .ghost {
+  color: #1c5f9317;
+}
+#about .identity,
+#about .numbers {
+  text-shadow: 0 1px 14px #edf8ffab;
+}
+#about .numbers strong {
+  color: #104675;
+}
+#projects .filter {
+  --accent: #004673;
+  border-color: #0e3f6452;
+}
+#projects .thumbnails button {
+  color: #061828;
+}
+#projects .thumbnails [aria-pressed='true'] {
+  color: #004572;
+}
+#projects .thumbnails img {
+  opacity: 0.83;
+}
+#projects .thumbnails [aria-pressed='true'] img,
+#projects .thumbnails button:hover img {
+  opacity: 1;
+}
+#projects .thumbnails {
+  scrollbar-color: #43688888 transparent;
+}
+.hero-work {
+  box-shadow: 0 12px 54px #0b344827;
+}
+.view-mobile {
+  background: #001122;
+}
+.view-mobile .viewport {
+  height: 100%;
+  position: relative;
+}
+.view-mobile .plate img {
+  opacity: 0.78;
+  object-position: 16% center;
+}
+.view-mobile .rays {
+  position: absolute;
+  top: 0;
+  left: 9%;
+  background: #c5faff3a;
+  width: 6%;
+  height: 68%;
+  mask-image: radial-gradient(ellipse at center, white, transparent 68%);
+  transform-origin: top center;
+  animation: lightshaft 9s infinite alternate ease-in-out;
+}
+@keyframes lightshaft {
+  from {
+    transform: rotate(-18deg) scaleX(0.53);
+    opacity: 0.38;
+  }
+  to {
+    transform: rotate(-31deg) scaleX(1.22);
+    opacity: 0.76;
+  }
+}
+.view-mobile .plate > i:nth-child(even):not(.rays) {
+  width: 4px;
+  height: 4px;
+}
+.view-mobile .plate > i:not(.rays) {
+  animation-name: rise;
+  animation-duration: calc(var(--pace) * 1.3);
+  background: #ade8ff;
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    translate: 0 13vh;
+  }
+  40% {
+    opacity: 0.5;
+    translate: -1vw -4vh;
+  }
+  62% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    translate: 2vw -30vh;
+  }
+}
+.studio:before {
+  opacity: 0.23;
+}
+.flutter-head {
+  text-shadow:
+    0 1px 9px #001323,
+    0 1px 20px #001323;
+}
+.view-awards .plate img {
+  opacity: 0.85;
+  object-position: 65% 50%;
+}
+
+#achievements .exhibit:before {
+  opacity: 0.17;
+}
+#achievements h2,
+#achievements .exhibit > div,
+#achievements .honours {
+  text-shadow: 0 2px 12px #000e1b;
+}
+#achievements .exhibit p {
+  color: #dcedff;
+}
+.view-skills .plate img {
+  opacity: 0.64;
+}
+.skills-orb-card,
+.developer-tools-panel {
+  background: #03081273;
+}
+.view-skills .plate > i,
+.view-awards .plate > i {
+  animation-name: shimmer;
+  animation-duration: calc(var(--pace) * 0.59);
+}
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  40% {
+    opacity: 0.78;
+  }
+  62% {
+    opacity: 0.44;
+  }
+  70% {
+    opacity: 0.68;
+  }
+}
+.meteor {
+  position: absolute;
+  left: 62%;
+  top: 7%;
+  width: 7vw;
+  height: 1px;
+  rotate: -35deg;
+  box-shadow: 0 0 5px #e9f7ff;
+  background: #dbf2ff;
+  animation: streak 16s linear -7s infinite;
+  opacity: 0;
+}
+.meteor + .meteor {
+  left: 21%;
+  top: 27%;
+  animation-delay: -2s;
+  animation-duration: 21s;
+}
+@keyframes streak {
+  0%,
+  88% {
+    opacity: 0;
+    transform: translateX(30vw) scaleX(0.04);
+  }
+  90% {
+    opacity: 0.8;
+    transform: translateX(22vw) scaleX(0.65);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: translateX(-2vw) scaleX(1.1);
+  }
+}
+.view-education {
+  background: #deeffd;
+}
+.view-education .plate img {
+  opacity: 0.67;
+  object-position: 47% 70%;
+}
+.view-education .haze {
+  width: 78%;
+  height: 38%;
+  left: -17%;
+  top: 33%;
+  opacity: 0.58;
+}
+.view-education .haze:nth-child(3) {
+  left: 46%;
+  top: 12%;
+  animation-delay: -14s;
+}
+.view-education .plate i:nth-child(2n) {
+  width: 4px;
+  height: 4px;
+  box-shadow: 0 0 3px white;
+}
+#education .footnotes {
+  background: #eef8ffe8;
+  padding: 2em 2.1em;
+  border: none;
+}
+#education em {
+  color: #12517f;
+}
+#education .documents em {
+  color: inherit;
+}
+
+/* The lighthouse and light share intrinsic coordinates in both crops. */
+.view-contact .viewport {
+  height: 100%;
+  position: relative;
+  container-type: size;
+}
+.view-contact .plate {
+  --aspect: 1.77683;
+  --anchor: 79.4%;
+  width: max(100cqw, calc(var(--aspect) * 100cqh));
+  height: max(100cqh, calc(100cqw / var(--aspect)));
+  left: 79.4%;
+  top: 14%;
+  translate: -79.4% -14%;
+}
+.view-contact .plate img {
+  opacity: 0.89;
+}
+.view-contact .lamp,
+.view-contact .beam {
+  position: absolute;
+  top: 35.45%;
+  left: var(--anchor);
+  pointer-events: none;
+}
+.lamp {
+  width: 1.2%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 16px 7px #f0fbffad,
+    0 0 4vw 1.4vw #8ddcff78;
+  background: #f7feff;
+  animation: lighthouse 8s infinite ease-in-out;
+}
+@keyframes lighthouse {
+  0%,
+  39%,
+  72%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.96;
+  }
+  58% {
+    opacity: 0.2;
+  }
+  63% {
+    opacity: 0.68;
+  }
+}
+.beam {
+  width: 50%;
+  height: 19%;
+  translate: -100% -50%;
+  transform-origin: 100% center;
+  background: #d8f3ff;
+  clip-path: polygon(0 3%, 100% 48%, 100% 52%, 0 97%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 93%);
+  animation: sweep 8s infinite ease-in-out;
+}
+@keyframes sweep {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scaleX(-0.53);
+  }
+  24% {
+    opacity: 0.08;
+    transform: scaleX(0.42);
+  }
+  43% {
+    opacity: 0.24;
+    transform: scaleX(0.87);
+  }
+  54% {
+    opacity: 0.25;
+    transform: scaleX(0.97);
+  }
+  76% {
+    opacity: 0.04;
+    transform: scaleX(-0.4);
+  }
+}
+.view-contact .haze {
+  left: 55%;
+  top: 8%;
+  width: 50%;
+  height: 23%;
+  opacity: 0.29;
+}
+#contact .mail,
+#contact .contact-data,
+#contact .links,
+#contact footer {
+  text-shadow:
+    0 1px 6px #001123,
+    0 1px 12px #001123;
+}
+#contact .contact-data {
+  color: #e5f1ff;
+}
+#contact footer {
+  background: #03132499;
+  --gutter: calc(1.4 * var(--edge));
+  width: calc(100% + 2 * var(--gutter));
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  #contact footer {
+    --gutter: var(--edge);
+  }
+}
+@media (max-width: 740px) {
+  .view-contact .plate {
+    --aspect: 0.88948;
+    --anchor: 76.82%;
+    left: 76.82%;
+    top: 50%;
+    translate: -76.82% -50%;
+  }
+  .view-contact .plate img {
+    opacity: 0.67;
+  }
+  .view-education .plate img {
+    opacity: 0.57;
+  }
+  #education .footnotes {
+    padding: 1.2rem;
+  }
+  .view-mobile .plate img {
+    opacity: 0.62;
+  }
+  .view-awards .plate img {
+    object-position: 70% 50%;
+  }
+}
